@@ -1,0 +1,99 @@
+{
+  "schemaVersion" : 1,
+  "key" : "PROMOTION_AMOUNT_OFF_ORDER",
+  "effect" : "store-wide",
+  "spec" : {
+    "file" : "specs/multifront-v1.json",
+    "operations" : [ "POST /Promotion/Create", "POST /Promotion/Delete" ]
+  },
+  "create" : {
+    "method" : "POST",
+    "path" : "/Promotion/Create",
+    "payloadTemplate" : "payloads/PROMOTION_AMOUNT_OFF_ORDER.create.json",
+    "inputsFromDb" : {
+      "portalId" : {
+        "key" : "STORE_WEBSTORE_ACTIVE",
+        "output" : "portalId",
+        "params" : {
+          "store" : "{store}"
+        }
+      },
+      "profileId" : {
+        "key" : "PROFILE_OF_STORE",
+        "output" : "profileId",
+        "params" : {
+          "store" : "{store}",
+          "profile" : "{profile}"
+        },
+        "when" : {
+          "param" : "allProfiles",
+          "equals" : "false"
+        }
+      }
+    },
+    "constants" : {
+      "promotionTypeId" : 5,
+      "classType" : "CART",
+      "className" : "ZnodeCartPromotionAmountOffOrder",
+      "orderMinimum" : 800,
+      "quantityMinimum" : 0,
+      "displayOrder" : 99,
+      "couponRequired" : false,
+      "uniqueCoupon" : false,
+      "promotionMessage" : "Promotion Applied Successfully"
+    },
+    "generated" : {
+      "uniqueSuffix" : {
+        "kind" : "uniqueSuffix"
+      },
+      "startDate" : {
+        "kind" : "dateTime",
+        "offset" : "-P1D",
+        "format" : "yyyy-MM-dd'T'00:00:00"
+      },
+      "endDate" : {
+        "kind" : "dateTime",
+        "offset" : "P365D",
+        "format" : "yyyy-MM-dd'T'00:00:00"
+      }
+    },
+    "runIdTag" : {
+      "field" : "/PromoCode",
+      "format" : "TDA-{runId}-",
+      "property" : "promoCode"
+    },
+    "idPointer" : "/Promotion/PromotionId",
+    "outputs" : {
+      "promoCode" : {
+        "from" : "payload",
+        "pointer" : "/PromoCode"
+      },
+      "name" : {
+        "from" : "payload",
+        "pointer" : "/Name"
+      },
+      "discountAmount" : {
+        "from" : "payload",
+        "pointer" : "/Discount"
+      },
+      "orderMinimum" : {
+        "from" : "payload",
+        "pointer" : "/OrderMinimum"
+      },
+      "minimumQuantity" : {
+        "from" : "payload",
+        "pointer" : "/QuantityMinimum"
+      }
+    }
+  },
+  "teardown" : {
+    "method" : "POST",
+    "path" : "/Promotion/Delete",
+    "bodyTemplate" : "payloads/PROMOTION_AMOUNT_OFF_ORDER.teardown.json"
+  },
+  "specFingerprint" : "sha256:b763756bf7236be09ffb32bf8826564c8055b4b8b7ec6bd46a46510971a9c593",
+  "status" : "active",
+  "createdAt" : "2026-12-03T00:00:00Z",
+  "lastValidated" : "2026-12-03T13:25:58Z",
+  "verifiedHash" : "sha256:455ffdc7e9b4816a531a50fa2515653afff9bea69ac1c09fc17686c7a2784a4c"
+}

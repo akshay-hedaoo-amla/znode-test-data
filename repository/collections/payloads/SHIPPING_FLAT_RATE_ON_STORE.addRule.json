@@ -1,0 +1,9 @@
+{
+  "ShippingRuleId": 0,
+  "ShippingId": "{shippingId}",
+  "ShippingRuleTypeId": "{ruleTypeId}",
+  "ShippingRuleTypeCode": "{ruleTypeCode}",
+  "BaseCost": "{baseCost}",
+  "PerItemCost": "{perItemCost}",
+  "CurrencyId": "{currencyId}"
+}

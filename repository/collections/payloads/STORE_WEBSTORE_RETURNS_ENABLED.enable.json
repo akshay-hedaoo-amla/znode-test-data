@@ -1,0 +1,13 @@
+{
+  "EntityValueId": "{portalId}",
+  "EntityType": "{entityType}",
+  "Custom1": "{runIdTag}{uniqueSuffix}",
+  "Attributes": [
+    {
+      "GlobalAttributeId": "{globalAttributeId}",
+      "AttributeCode": "{attributeCode}",
+      "AttributeValue": "{enabledValue}",
+      "LocaleId": "{localeId}"
+    }
+  ]
+}

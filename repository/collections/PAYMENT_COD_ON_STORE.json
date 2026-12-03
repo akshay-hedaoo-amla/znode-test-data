@@ -1,0 +1,90 @@
+{
+  "schemaVersion" : 1,
+  "key" : "PAYMENT_COD_ON_STORE",
+  "effect" : "store-wide",
+  "spec" : {
+    "file" : "specs/multifront-v1.json",
+    "operations" : [ "POST /Payment/Create", "POST /Payment/AssociatePaymentSettings", "POST /Payment/RemoveAssociatedPaymentSettings", "POST /Payment/Delete" ]
+  },
+  "create" : {
+    "steps" : [ {
+      "name" : "create",
+      "method" : "POST",
+      "path" : "/Payment/Create",
+      "payloadTemplate" : "payloads/PAYMENT_COD_ON_STORE.create.json",
+      "captures" : {
+        "paymentSettingId" : "/PaymentSetting/PaymentSettingId"
+      },
+      "undo" : {
+        "method" : "POST",
+        "path" : "/Payment/Delete",
+        "bodyTemplate" : "payloads/PAYMENT_COD_ON_STORE.undo.json"
+      }
+    }, {
+      "name" : "associate",
+      "method" : "POST",
+      "path" : "/Payment/AssociatePaymentSettings",
+      "payloadTemplate" : "payloads/PAYMENT_COD_ON_STORE.associate.json",
+      "undo" : {
+        "method" : "POST",
+        "path" : "/Payment/RemoveAssociatedPaymentSettings",
+        "bodyTemplate" : "payloads/PAYMENT_COD_ON_STORE.unassociate.json"
+      }
+    } ],
+    "id" : "{paymentSettingId}",
+    "inputsFromDb" : {
+      "portalId" : {
+        "key" : "STORE_WEBSTORE_ACTIVE",
+        "output" : "portalId",
+        "params" : {
+          "store" : "{store}"
+        }
+      }
+    },
+    "constants" : {
+      "paymentTypeId" : 4,
+      "paymentTypeCode" : "CHARGEONDELIVERY",
+      "paymentTypeName" : "COD",
+      "displayOrder" : 99,
+      "publishState" : "PRODUCTION"
+    },
+    "generated" : {
+      "uniqueSuffix" : {
+        "kind" : "uniqueSuffix"
+      }
+    },
+    "runIdTag" : {
+      "step" : "create",
+      "field" : "/PaymentCode",
+      "format" : "TDA-{runId}-",
+      "property" : "paymentCode"
+    },
+    "outputs" : {
+      "paymentCode" : {
+        "from" : "payload",
+        "step" : "create",
+        "pointer" : "/PaymentCode"
+      },
+      "paymentName" : {
+        "from" : "payload",
+        "step" : "create",
+        "pointer" : "/PaymentName"
+      },
+      "displayName" : {
+        "from" : "payload",
+        "step" : "create",
+        "pointer" : "/PaymentDisplayName"
+      }
+    }
+  },
+  "teardown" : {
+    "method" : "POST",
+    "path" : "/Payment/Delete",
+    "bodyTemplate" : "payloads/PAYMENT_COD_ON_STORE.teardown.json"
+  },
+  "specFingerprint" : "sha256:8b8d6e64ec602b3a39c9b21a7529373e13b69aa1ae0d11857c14a70cf032efab",
+  "status" : "active",
+  "createdAt" : "2026-12-03T00:00:00Z",
+  "lastValidated" : "2026-12-03T13:25:42Z",
+  "verifiedHash" : "sha256:622291589b8347e0fa87c314977f9d8131e49a660fc30ab2f7f0adad087f3cf9"
+}

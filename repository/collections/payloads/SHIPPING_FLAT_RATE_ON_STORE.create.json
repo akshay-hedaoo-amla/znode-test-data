@@ -1,0 +1,18 @@
+{
+  "ShippingId": 0,
+  "PluginDetailsId": "{pluginDetailsId}",
+  "ShippingTypeName": "{shippingTypeName}",
+  "ClassName": "{shippingTypeClass}",
+  "ShippingCode": "{shippingCode}",
+  "ShippingName": "{runIdTag}Flat {uniqueSuffix}",
+  "Description": "{usOptionName}",
+  "DestinationCountryCode": null,
+  "StateCode": null,
+  "ZipCode": null,
+  "CurrencyId": "{currencyId}",
+  "HandlingCharge": 0,
+  "HandlingChargeBasedOn": "{handlingChargeBasedOn}",
+  "IsHandlingChargeInPercent": false,
+  "IsActive": true,
+  "DisplayOrder": "{displayOrder}"
+}

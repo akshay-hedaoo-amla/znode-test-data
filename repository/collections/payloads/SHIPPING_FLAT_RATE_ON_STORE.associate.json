@@ -1,0 +1,6 @@
+{
+  "PortalId": "{portalId}",
+  "ShippingIds": "{shippingId}",
+  "DisplayOrder": "{displayOrder}",
+  "PublishState": "{publishState}"
+}

@@ -1,0 +1,12 @@
+{
+  "EntityValueId": "{portalId}",
+  "EntityType": "{entityType}",
+  "Attributes": [
+    {
+      "GlobalAttributeId": "{globalAttributeId}",
+      "AttributeCode": "{attributeCode}",
+      "AttributeValue": "{disabledValue}",
+      "LocaleId": "{localeId}"
+    }
+  ]
+}

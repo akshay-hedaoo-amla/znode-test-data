@@ -1,0 +1,22 @@
+{
+  "PaymentSettingId": 0,
+  "PaymentApplicationSettingId": 0,
+  "PaymentTypeId": "{paymentTypeId}",
+  "PaymentTypeCode": "{paymentTypeCode}",
+  "PaymentTypeName": "{paymentTypeName}",
+  "PaymentCode": "{runIdTag}{uniqueSuffix}",
+  "PaymentName": "{runIdTag}{uniqueSuffix}",
+  "PaymentDisplayName": "{runIdTag}{uniqueSuffix}",
+  "DisplayOrder": "{displayOrder}",
+  "IsActive": true,
+  "TestMode": true,
+  "PreAuthorize": false,
+  "IsPoDocUploadEnable": false,
+  "IsPoDocRequire": false,
+  "IsBillingAddressOptional": false,
+  "IsUsedForOfflinePayment": false,
+  "IsCaptureDisable": false,
+  "IsApprovalRequired": false,
+  "IsCallToPaymentAPI": false,
+  "IsOABRequired": false
+}

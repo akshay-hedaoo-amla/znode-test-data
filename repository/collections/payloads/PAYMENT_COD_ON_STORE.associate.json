@@ -1,0 +1,9 @@
+{
+  "PortalId": "{portalId}",
+  "PaymentSettingId": "{paymentSettingId}",
+  "ProfileId": 0,
+  "IsPortalProfileAssociation": false,
+  "DisplayOrder": "{displayOrder}",
+  "PublishState": "{publishState}",
+  "IsUserForOfflinePayment": false
+}
