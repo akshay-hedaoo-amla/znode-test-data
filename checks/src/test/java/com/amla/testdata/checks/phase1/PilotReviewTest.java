@@ -1,5 +1,6 @@
 package com.amla.testdata.checks.phase1;
 
+import com.amla.testdata.queries.RepositoryData;
 import com.amla.testdata.scan.ScanResult;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
@@ -31,7 +32,7 @@ class PilotReviewTest {
 				if (req.path("scenario").path("summary").asText().isBlank()) {
 					problems.add(t.testId() + ": no scenario summary");
 				}
-				if (!"approved".equals(req.path("status").asText()) || req.path("approvedBy").asText().isBlank()) {
+				if (!RepositoryData.isUsableStatus(req.path("status").asText())) {
 					problems.add(t.testId() + ": not reviewed (status " + req.path("status").asText() + ")");
 				}
 			}

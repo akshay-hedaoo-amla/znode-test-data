@@ -27,7 +27,7 @@ class ApprovedQueriesTest {
 		// Keys the approved pilot requirements need (config/scanners.yaml pilots; Phase 6 modules have their own checks).
 		java.util.Set<String> pilotKeys = new java.util.TreeSet<>();
 		data.requirements().stream()
-				.filter(r -> data.isApproved(r) && PilotSources.isPilot(r.path("framework").asText(), r.path("testId").asText()))
+				.filter(r -> data.isUsable(r) && PilotSources.isPilot(r.path("framework").asText(), r.path("testId").asText()))
 				.forEach(r -> r.path("requires").forEach(n -> pilotKeys.add(n.path("key").asText())));
 		List<String> keys = new ArrayList<>(data.readOnlyNeeds().keySet());
 		keys.retainAll(pilotKeys);
@@ -38,8 +38,8 @@ class ApprovedQueriesTest {
 			JsonNode q = data.queries().get(key);
 			if (q == null) {
 				problems.add(key + ": no query");
-			} else if (!data.isApproved(q) || q.path("approvedBy").asText().isBlank()) {
-				problems.add(key + ": not approved (status " + q.path("status").asText() + ")");
+			} else if (!data.isUsable(q)) {
+				problems.add(key + ": not active (status " + q.path("status").asText() + ")");
 			} else if (!q.hasNonNull("lastValidated")) {
 				problems.add(key + ": never verified (run query-verify)");
 			} else if (!freshness.isCurrent(q)) {

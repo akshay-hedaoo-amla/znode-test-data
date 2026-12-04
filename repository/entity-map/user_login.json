@@ -35,6 +35,8 @@
     "dbo.AspNetUsers.Email",
     "dbo.AspNetUsers.NormalizedEmail",
     "dbo.AspNetUsers.PasswordHash",
+    "dbo.AspNetUsers.PasswordChangedDate",
+    "dbo.AspNetUsers.EmailConfirmed",
     "dbo.AspNetUsers.SecurityStamp",
     "dbo.AspNetUsers.ConcurrencyStamp",
     "dbo.AspNetUsers.PhoneNumber",

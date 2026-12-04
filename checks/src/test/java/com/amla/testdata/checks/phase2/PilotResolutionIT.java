@@ -51,7 +51,7 @@ class PilotResolutionIT {
 
 		List<ResolveRequest> requests = new ArrayList<>();
 		for (JsonNode req : data.requirements()) {
-			if (!data.isApproved(req)) {
+			if (!data.isUsable(req)) {
 				continue;
 			}
 			List<DataRequirement> needs = new ArrayList<>();

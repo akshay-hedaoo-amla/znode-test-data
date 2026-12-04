@@ -65,7 +65,7 @@ public final class PilotSources {
 		RepositoryData data = RepositoryData.load(root().resolve("repository"));
 		List<Pilot> out = new ArrayList<>();
 		for (JsonNode req : data.requirements()) {
-			if (!data.isApproved(req) || !isPilot(req.path("framework").asText(), req.path("testId").asText())) {
+			if (!data.isUsable(req) || !isPilot(req.path("framework").asText(), req.path("testId").asText())) {
 				continue;
 			}
 			String fw = req.path("framework").asText();

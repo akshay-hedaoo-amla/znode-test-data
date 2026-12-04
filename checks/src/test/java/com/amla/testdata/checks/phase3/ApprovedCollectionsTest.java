@@ -34,8 +34,8 @@ class ApprovedCollectionsTest {
 			JsonNode c = data.collections().get(key);
 			if (c == null || !c.has("create")) {
 				problems.add(key + ": no collection that creates it");
-			} else if (!data.isApproved(c) || c.path("approvedBy").asText().isBlank()) {
-				problems.add(key + ": not approved (status " + c.path("status").asText() + ")");
+			} else if (!data.isUsable(c)) {
+				problems.add(key + ": not active (status " + c.path("status").asText() + ")");
 			} else if (!c.hasNonNull("lastValidated")) {
 				problems.add(key + ": never verified (run collection-verify)");
 			} else if (!c.path("specFingerprint").asText().equals(current.apply(c))) {

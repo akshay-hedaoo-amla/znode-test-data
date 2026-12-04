@@ -25,7 +25,7 @@
       "Checkout shipping/billing addresses equal row editBillingAddressWithSingleCheck"
     ],
     "evidence": [
-      "No account need: the method registers a NEW account (registerForNewCustomer: username = date + time + method prefix + testClassRetailUsers/registerNewUser Username, password = registerNewUser Password) -> both cells created-by-test, as the approved getAnAccount registration entry. REVIEW: each run leaves a new registered account on MaxwellsHardware (no TDA cleanup).",
+      "No account need: the method registers a NEW account (registerForNewCustomer: username = date + time + method prefix + testClassRetailUsers/registerNewUser Username, password from registerNewUser Password) -> both cells created-by-test, as the approved getAnAccount registration entry. REVIEW: each run leaves a new registered account on MaxwellsHardware (no TDA cleanup).",
       "product: homePageData/value0/SearchText z-2410004 (Simple, DontTrackInventory, tda rows): any searchable in-stock simple product only puts a line in the cart so checkout opens -> PRODUCT_SIMPLE_IN_STOCK {quantityUsed 1}, preferred the sheet SKU (not required).",
       "Address rows value0, editShippingAddressWithBothChecks, editBillingAddressWithBothChecks, editShippingAddressWithSingleCheck, editBillingAddressWithSingleCheck (myAccount sheet) are typed by the test onto its own account and compared back -> created-by-test; read through the map by row name, not scanned.",
       "Store: openWebstoreUrl opens automation_webStoreUrl (atstage: webstore-z10-atstage, the main store MaxwellsHardware), the same store as the Selenium pdp/quickOrder/plp/home entries.",

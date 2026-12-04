@@ -10,7 +10,7 @@
       "Open each My Account menu and verify its heading (Order History also shows Generate Invoice)",
       "My Profile: username field disabled and containing the registered username, email the same",
       "Set first/last name, Update Profile, verify 'Profile updated successfully.'",
-      "Change Password: current = registration password, new/confirm = new password, Reset"
+      "Change Password (current = registration password, new/confirm = new password), Reset"
     ],
     "entitiesTouched": [
       "user"
@@ -26,7 +26,7 @@
       "Message 'Profile updated successfully.'"
     ],
     "evidence": [
-      "No account need: the method registers a NEW account (registerForNewCustomer: username = date + time + method prefix + testClassRetailUsers/registerNewUser Username, password = registerNewUser Password) -> both cells created-by-test, as the approved getAnAccount registration entry. REVIEW: each run leaves a new registered account on MaxwellsHardware (no TDA cleanup).",
+      "No account need: the method registers a NEW account (registerForNewCustomer: username = date + time + method prefix + testClassRetailUsers/registerNewUser Username, password from registerNewUser Password) -> both cells created-by-test, as the approved getAnAccount registration entry. REVIEW: each run leaves a new registered account on MaxwellsHardware (no TDA cleanup).",
       "myAccountData/value0 FirstName/LastName (myAccount!D3/E3, masked) are typed onto the new account -> created-by-test; loginAndRegistrationData/ConfirmPassword/NewUserInput (E10, masked) is the new password the test sets -> created-by-test.",
       "No record need: the new account has no orders, wishlist, reviews or vouchers; the pages are only checked for their headings.",
       "Store: openWebstoreUrl opens automation_webStoreUrl (atstage: webstore-z10-atstage, the main store MaxwellsHardware), the same store as the Selenium pdp/quickOrder/plp/home entries.",

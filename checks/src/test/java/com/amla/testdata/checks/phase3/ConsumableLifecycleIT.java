@@ -67,11 +67,11 @@ class ConsumableLifecycleIT {
 		SchemaFreshness schemaFingerprint = new SnapshotService(new SqlServerCatalogReader(connections), root.resolve("work/db/schema-snapshot.json")).current().snapshot().freshness();
 		RepositoryData data = RepositoryData.load(root.resolve("repository"));
 		SqlQueryValidator validator = new SqlQueryValidator(ValidatorSettings.load(root.resolve("config/validator.yaml")));
-		HttpApiClient api = HttpApiClient.create(root, env, data.approvedWriteOperations());
+		HttpApiClient api = HttpApiClient.create(root, env, data.usableWriteOperations());
 
 		List<ResolveRequest> pilots = new ArrayList<>();
 		for (JsonNode req : data.requirements()) {
-			if (!data.isApproved(req)) {
+			if (!data.isUsable(req)) {
 				continue;
 			}
 			List<DataRequirement> needs = new ArrayList<>();
