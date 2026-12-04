@@ -1,0 +1,7 @@
+{
+  "PortalId": "{portalId}",
+  "PaymentSettingId": "{paymentSettingId}",
+  "ProfileId": 0,
+  "IsPortalProfileAssociation": false,
+  "IsUserForOfflinePayment": false
+}

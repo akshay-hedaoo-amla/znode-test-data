@@ -3,11 +3,11 @@
   "framework": "playwright",
   "testId": "testim-migrated/tests/webstore/shopping-cart/verify-selected-shipping-deselected-by-removing-postal-code.spec.ts > Webstore - Shopping Cart > verify selected shipping can be deselected by removing postal code",
   "scenario": {
-    "summary": "A guest adds one simple product, estimates US shipping (the flat-rate option appears) and cancels the estimate, which removes the options and clears the zip code. The registered user then signs in and repeats the estimate and cancel on the merged cart. The cart is emptied and the user logs out. No order is placed.",
+    "summary": "A guest adds one simple product, estimates shipping for a full US address (street, country, state, city, zip) and sees the expected shipping option, then cancels the estimate with the X (btnCancelEstimate): the options disappear and street, city and zip are cleared. The registered user then signs in and repeats the estimate and cancel on the merged cart. The cart is emptied and the user logs out. No order is placed.",
     "steps": [
-      "Guest (empty storage state): add sku1 with quantity 1 and open the cart",
-      "Estimate for zipCode_US: loading message (best effort), first shipping option name equals expectedShippingOptionName, rate visible, exactly one #Flat-1 radio",
-      "Cancel the estimate: no shipping options, no #Flat-1 radio, zip code input empty",
+      "Guest (empty storage state): declare the account (testData.useExisting user), add the product sku with quantity 1 and open the cart",
+      "Estimate for address_US + zipCode_US: first option visible, name equals expectedShippingOptionName, rate visible",
+      "Cancel the estimate (btnCancelEstimate): no option names or rates; zip, street and city inputs empty",
       "Sign in with username/password and open the cart",
       "Repeat the US estimate and cancel as the signed-in user",
       "Remove all items, check the empty cart message, log out and check the sign-in link"
@@ -20,21 +20,24 @@
     ],
     "stateChanges": [
       "Guest cart: product added; merged into the registered user's cart on sign-in; all items removed at the end",
-      "Shipping estimate shown and cancelled (not applied)",
+      "Shipping estimate shown and cancelled (never applied; options are read-only on the cart)",
       "No order is placed"
     ],
     "assertions": [
-      "After estimating (guest and signed in): first shipping option visible, name equals expectedShippingOptionName, rate visible, one #Flat-1 radio",
-      "After cancelling: no shipping option names, no #Flat-1 radio, zip code input empty",
-      "Loading message equals shippingLoadingMessage (soft, tolerated if already cleared)",
+      "After estimating (guest and signed in): first option visible, name equals expectedShippingOptionName, rate visible",
+      "After cancelling: option names and rates count 0; zip, street and city inputs have empty values",
       "Empty cart message equals emptyShoppingCartMessage; sign-in link visible after logout"
     ],
     "evidence": [
       "Title: 'verify selected shipping can be deselected by removing postal code'",
-      "Helper estimateThenDeselect is called with label 'guest' and then 'retail' (its assertions sit inside the helper, so the scan lists only the cleanup assertions)",
+      "Helper estimateThenDeselect is called with label 'guest' and then 'retail'; its assertions sit inside the helper, so the scan lists only the cleanup assertions",
+      "Scan at 2fc34ea: the helper calls estimateForAddress(address_US, zipCode_US) and cancelEstimate(); the 'Please Wait' loader and #Flat-1 radio are gone",
+      "zipCode_US and address_US are passed inside the estimateData object, so the scan does not list them as values; not recorded as sources (they are config the test chooses)",
       "Profile: sku1 z-2420004 is an active published SimpleProduct (BlackAndDecker), inventory 235 (not filtered by store)",
       "Profile: expectedShippingOptionName 'Custom Flat Rate' is the description of active custom shipping method FLAT (rule FixedRatePerItem, country US, handling 7.00); 2 rows matched, first on store MaxwellsHardwareMultistore (not filtered by store)",
-      "cartPage.selectFlatShipping clicks the fixed locator #Flat-1 and shippingOptionName reads spnShippingName1: the resolved shipping method must be code Flat and listed first"
+      "shippingOptionName() reads the first listed [data-test-selector^='spnShippingName'] (options are read-only labels, no radio): the resolved method's description must be the first option listed for the US address",
+      "sku1 and expectedShippingOptionName are kept as data sources (current data-file lines) although the scan no longer lists them: the spec reads them through testData.value('product','sku') / testData.value('shipping','expectedShippingOptionName'), and requires[].preferred points at them",
+      "strategy: migrate (spec already reads testData through keys; no swap)"
     ],
     "confidence": "medium",
     "needsReview": true
@@ -47,7 +50,7 @@
         "store": "MaxwellsHardware"
       },
       "preferred": {
-        "source": 2,
+        "source": 0,
         "required": true
       }
     },
@@ -59,7 +62,7 @@
         "store": "MaxwellsHardware"
       },
       "preferred": {
-        "source": 0,
+        "source": 4,
         "required": false
       }
     },
@@ -72,32 +75,13 @@
         "store": "MaxwellsHardware"
       },
       "preferred": {
-        "source": 7,
+        "source": 5,
         "required": false
       }
     }
   ],
   "linkedCases": [],
   "sources": [
-    {
-      "value": "z-2420004",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-deselect-by-removing-postal-code.json:8",
-      "kind": "json",
-      "keyPath": "sku1",
-      "sensitive": false,
-      "profiled": true,
-      "role": "data",
-      "alias": "product"
-    },
-    {
-      "value": "1",
-      "location": "testim-migrated/tests/webstore/shopping-cart/verify-selected-shipping-deselected-by-removing-postal-code.spec.ts:61",
-      "kind": "literal",
-      "keyPath": "addProductOfAnyType",
-      "sensitive": false,
-      "profiled": false,
-      "role": "config"
-    },
     {
       "value": "<masked:username>",
       "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-deselect-by-removing-postal-code.json:2",
@@ -107,6 +91,15 @@
       "profiled": false,
       "role": "credential",
       "alias": "user"
+    },
+    {
+      "value": "1",
+      "location": "testim-migrated/tests/webstore/shopping-cart/verify-selected-shipping-deselected-by-removing-postal-code.spec.ts:74",
+      "kind": "literal",
+      "keyPath": "addProductOfAnyType",
+      "sensitive": false,
+      "profiled": false,
+      "role": "config"
     },
     {
       "value": "<masked:password>",
@@ -119,17 +112,8 @@
       "alias": "user"
     },
     {
-      "value": "Please Wait",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-deselect-by-removing-postal-code.json:4",
-      "kind": "json",
-      "keyPath": "shippingLoadingMessage",
-      "sensitive": false,
-      "profiled": false,
-      "role": "expected-output"
-    },
-    {
       "value": "Hi! Your shopping cart is empty.",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-deselect-by-removing-postal-code.json:5",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-deselect-by-removing-postal-code.json:4",
       "kind": "json",
       "keyPath": "emptyShoppingCartMessage",
       "sensitive": false,
@@ -137,17 +121,18 @@
       "role": "expected-output"
     },
     {
-      "value": "<masked:address>",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-deselect-by-removing-postal-code.json:6",
+      "value": "z-2420004",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-deselect-by-removing-postal-code.json:13",
       "kind": "json",
-      "keyPath": "zipCode_US",
-      "sensitive": true,
-      "profiled": false,
-      "role": "config"
+      "keyPath": "sku1",
+      "sensitive": false,
+      "profiled": true,
+      "role": "data",
+      "alias": "product"
     },
     {
       "value": "Custom Flat Rate",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-deselect-by-removing-postal-code.json:7",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-deselect-by-removing-postal-code.json:12",
       "kind": "json",
       "keyPath": "expectedShippingOptionName",
       "sensitive": false,
@@ -156,7 +141,5 @@
       "alias": "shipping"
     }
   ],
-  "status": "approved",
-  "approvedBy":"Akshay Hedaoo",
-  "approvedAt": "2026-10-28T14:30:00Z"
+  "status": "active"
 }

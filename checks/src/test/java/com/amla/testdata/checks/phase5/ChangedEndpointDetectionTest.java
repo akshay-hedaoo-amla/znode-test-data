@@ -48,14 +48,14 @@ class ChangedEndpointDetectionTest {
 		RepositoryData before = RepositoryData.load(repository);
 		JsonNode changed = before.collections().get(CHANGED);
 		assertNotNull(changed, CHANGED + " collection");
-		assertEquals("approved", changed.path("status").asText());
+		assertTrue(RepositoryData.isUsableStatus(changed.path("status").asText()), CHANGED + " status");
 
 		String specFile = changed.path("spec").path("file").asText();
 		String operation = changed.path("spec").path("operations").get(0).asText();
 		// Every approved collection that calls the changed operation goes stale (several coupon types share one create call).
 		Set<String> expected = new TreeSet<>();
 		before.collections().forEach((key, c) -> {
-			if ("approved".equals(c.path("status").asText()) && specFile.equals(c.path("spec").path("file").asText())
+			if (RepositoryData.isUsableStatus(c.path("status").asText()) && specFile.equals(c.path("spec").path("file").asText())
 					&& calls(c, operation)) {
 				expected.add(key);
 			}
@@ -109,14 +109,22 @@ class ChangedEndpointDetectionTest {
 		return false;
 	}
 
-	/** "Schema unchanged": each entry's tables fingerprint to the stamp it already carries. */
+	/**
+	 * "Schema unchanged": each entry's tables fingerprint to the stamp it already carries. Entity maps that read the same
+	 * tables but were stamped at different times (e.g. pending_order, quote, quote_created) get one stamp in this temp
+	 * copy, since one table set can only have one current fingerprint.
+	 */
 	private static SchemaFreshness unchangedSchema(RepositoryData data, Path repository) throws Exception {
 		Map<Set<String>, String> stamps = new HashMap<>();
 		SchemaFreshness tables = new SchemaFreshness("phase5-offline", null, t -> null);
 		data.queries().values().forEach(q -> stamps.put(tables.tablesOf(q), q.path("schemaFingerprint").asText()));
 		for (Path f : Phase5Copies.contents(repository.resolve("entity-map")).keySet().stream().map(repository.resolve("entity-map")::resolve).toList()) {
 			JsonNode m = Phase5Copies.read(f);
-			stamps.put(tables.tablesOf(m), m.path("schemaFingerprint").asText());
+			String own = m.path("schemaFingerprint").asText();
+			String shared = stamps.putIfAbsent(tables.tablesOf(m), own);
+			if (shared != null && !shared.equals(own)) {
+				Phase5Copies.edit(f, e -> e.put("schemaFingerprint", shared));
+			}
 		}
 		return new SchemaFreshness("phase5-offline", null, t -> stamps.get(t));
 	}

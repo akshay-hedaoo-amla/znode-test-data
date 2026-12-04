@@ -1,0 +1,12 @@
+{
+  "EntityValueId": "{id}",
+  "EntityType": "Store",
+  "Attributes": [
+    {
+      "GlobalAttributeId": 1076,
+      "AttributeCode": "EnableReturnRequest",
+      "AttributeValue": "false",
+      "LocaleId": 1
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion" : 1,
+  "key" : "STORE_WEBSTORE_RETURNS_ENABLED",
+  "effect" : "store-wide",
+  "spec" : {
+    "file" : "specs/multifront-v1.json",
+    "operations" : [ "POST /GlobalAttributeEntity/SaveEntityAttributeDetails" ]
+  },
+  "create" : {
+    "steps" : [ {
+      "name" : "enable",
+      "method" : "POST",
+      "path" : "/GlobalAttributeEntity/SaveEntityAttributeDetails",
+      "payloadTemplate" : "payloads/STORE_WEBSTORE_RETURNS_ENABLED.enable.json",
+      "undo" : {
+        "method" : "POST",
+        "path" : "/GlobalAttributeEntity/SaveEntityAttributeDetails",
+        "bodyTemplate" : "payloads/STORE_WEBSTORE_RETURNS_ENABLED.undo.json"
+      }
+    } ],
+    "id" : "{portalId}",
+    "inputsFromDb" : {
+      "portalId" : {
+        "key" : "STORE_WEBSTORE_ACTIVE",
+        "output" : "portalId",
+        "params" : {
+          "store" : "{store}"
+        }
+      },
+      "storeName" : {
+        "key" : "STORE_WEBSTORE_ACTIVE",
+        "output" : "name",
+        "params" : {
+          "store" : "{store}"
+        }
+      }
+    },
+    "constants" : {
+      "entityType" : "Store",
+      "globalAttributeId" : 1076,
+      "attributeCode" : "EnableReturnRequest",
+      "enabledValue" : "true",
+      "disabledValue" : "false",
+      "localeId" : 1
+    },
+    "generated" : {
+      "uniqueSuffix" : {
+        "kind" : "uniqueSuffix"
+      }
+    },
+    "runIdTag" : {
+      "step" : "enable",
+      "field" : "/Custom1",
+      "format" : "TDA-{runId}-",
+      "property" : "code"
+    },
+    "outputs" : {
+      "storeCode" : {
+        "from" : "value",
+        "name" : "store"
+      },
+      "name" : {
+        "from" : "value",
+        "name" : "storeName"
+      },
+      "portalId" : {
+        "from" : "value",
+        "name" : "portalId"
+      }
+    }
+  },
+  "teardown" : {
+    "method" : "POST",
+    "path" : "/GlobalAttributeEntity/SaveEntityAttributeDetails",
+    "bodyTemplate" : "payloads/STORE_WEBSTORE_RETURNS_ENABLED.teardown.json"
+  },
+  "specFingerprint" : "sha256:5a51021db50abdf5e549af1e93bd2d3ce4aa13be25dc514d4c51133dea749856",
+  "status" : "active",
+  "createdAt" : "2026-12-03T00:00:00Z",
+  "lastValidated" : "2026-12-03T13:25:50Z",
+  "verifiedHash" : "sha256:41c9eb2e2eff3a8afef8492c235e90fd4aed2e57cc31dd49eca6ded76d402780"
+}

@@ -3,14 +3,14 @@
   "framework": "playwright",
   "testId": "testim-migrated/tests/webstore/shopping-cart/verify-estimate-shipping-cost-for-guest-user.spec.ts > Webstore - Shopping Cart > verify estimate shipping cost section functionality for guest user",
   "scenario": {
-    "summary": "A guest adds one simple product to the cart and checks the Estimate Shipping Costs section: headings and button, blank and invalid zip code validation, then a US zip and a Canadian postal code each return a selectable flat-rate shipping option with a currency rate. The cart is emptied at the end. No order is placed.",
+    "summary": "A guest adds one simple product and checks the Estimate Shipping Costs form, which now needs a full address (street, country, state, city, zip): heading, zip label and accessible name, Estimate button, blank and invalid zip messages, then US and Canadian addresses each return a shipping option with a $ rate and the estimate note. Options are read-only; nothing is selected. Cart emptied at the end; no order is placed.",
     "steps": [
-      "Guest (empty storage state): add sku1 with quantity 1 and open the cart",
-      "Check the Estimate Shipping Costs heading, zip code label and Estimate button",
-      "Click Estimate with no zip code and check the blank zip code message",
-      "Estimate for invalidZipCode and check the invalid zip code message",
-      "Estimate for zipCode_US: loading message (best effort), first shipping option name equals expectedShippingOptionName, rate shows a $ amount; select the flat option (#Flat-1); shipping and handling amounts are read and logged only",
-      "Estimate for zipCode_Canada1: first shipping option visible with a $ rate; select the flat option; amounts logged only",
+      "Guest (empty storage state): take the product sku and expectedShippingOptionName from testData, add the product with quantity 1 and open the cart",
+      "Check the Estimate Shipping Costs heading, the zip label text and the zip input's accessible name (hdgZipCode), and the Estimate button",
+      "Click Estimate with an empty form and check the zip required message (emptyZipCodeMsg)",
+      "Fill address_US (street, country, state, city), estimate with invalidZipCode and check invalidZipCodeValidationMsg",
+      "Estimate for address_US + zipCode_US: first option visible, its name equals expectedShippingOptionName, rate visible and shows a $ amount, estimate note (spnEstimateNote) visible; shipping/handling amounts read and logged only",
+      "Estimate for address_Canada1 + zipCode_Canada1: first option visible with a $ rate, estimate note visible; amounts logged only",
       "Remove all items and check the empty cart message"
     ],
     "entitiesTouched": [
@@ -19,25 +19,28 @@
       "cart"
     ],
     "stateChanges": [
-      "Guest cart: product added, shipping estimate selected, then all items removed",
+      "Guest cart: product added, shipping estimated twice (not applied; options are read-only on the cart), then all items removed",
       "No order is placed"
     ],
     "assertions": [
-      "Estimate Shipping Costs heading, zip code label and Estimate button texts equal the test data",
-      "Blank zip code shows emptyZipCodeMsg; invalid zip code shows invalidZipCodeValidationMsg",
-      "Loading message equals shippingLoadingMessage (soft, tolerated if already cleared)",
-      "US: first shipping option is visible, its name equals expectedShippingOptionName and its rate matches /\\$\\d/",
-      "Canada: first shipping option is visible and its rate matches /\\$\\d/",
-      "Empty cart message is visible and equals emptyShoppingCartMessage"
+      "Heading equals hdgEstimateShippingCost; zip label contains hdgZipCode and the zip input's accessible name is hdgZipCode; Estimate button equals btnEstimate",
+      "Empty form: zip error equals emptyZipCodeMsg; full US address with invalid zip: estimate error equals invalidZipCodeValidationMsg",
+      "US: first option visible, name equals expectedShippingOptionName, rate visible and matches /\\$\\d/, estimate note visible",
+      "Canada: first option visible, rate matches /\\$\\d/, estimate note visible",
+      "Empty cart message visible and equals emptyShoppingCartMessage"
     ],
     "evidence": [
       "Title: 'verify estimate shipping cost section functionality for guest user'",
       "Spec sets storageState empty: guest flow, no sign-in",
+      "Scan at 2fc34ea: estimateForAddress(address_US, zipCode_US) and estimateForAddress(address_Canada1, zipCode_Canada1); fillEstimateAddress(address_US) before the invalid zip; shippingLoadingMessage and selectFlatShipping are gone",
+      "Address fields (street, country, state, city) and zips are destinations the test chooses: config, not environment records",
       "Profile: sku1 z-2420004 is an active published SimpleProduct (BlackAndDecker), inventory 235 (not filtered by store)",
       "Profile: expectedShippingOptionName 'Custom Flat Rate' is the description of active custom shipping method FLAT (rule FixedRatePerItem, country US, handling 7.00); 2 rows matched, first on store MaxwellsHardwareMultistore (not filtered by store)",
-      "cartPage.selectFlatShipping clicks the fixed locator #Flat-1 and shippingOptionName reads spnShippingName1: the resolved shipping method must be code Flat and listed first",
-      "The test estimates for two destinations (US and Canada); SHIPPING_FLAT_RATE_ON_STORE takes one country, so the need is written for 'us' and the Canadian estimate is not covered by a key",
-      "Zip codes and the zip code label and messages are masked by the scanner (key matches address)"
+      "shippingOptionName() reads the first listed [data-test-selector^='spnShippingName'] (options are read-only labels, no radio): the resolved method's description must be the first option listed for the US address",
+      "The test estimates for two destinations (US and Canada); the shipping need keeps countries 'us,ca'",
+      "Zip codes, address fields, the zip label and the zip messages are masked by the scanner (key matches address)",
+      "sku1 and expectedShippingOptionName are kept as data sources (current data-file lines) although the scan no longer lists them: the spec reads them through testData.value('product','sku') / testData.value('shipping','expectedShippingOptionName'), and requires[].preferred points at them",
+      "strategy: migrate (spec already reads testData through keys; no swap)"
     ],
     "confidence": "medium",
     "needsReview": true
@@ -51,7 +54,7 @@
         "store": "MaxwellsHardware"
       },
       "preferred": {
-        "source": 0,
+        "source": 18,
         "required": false
       }
     },
@@ -64,7 +67,7 @@
         "store": "MaxwellsHardware"
       },
       "preferred": {
-        "source": 10,
+        "source": 19,
         "required": false
       }
     }
@@ -72,18 +75,8 @@
   "linkedCases": [],
   "sources": [
     {
-      "value": "z-2420004",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:15",
-      "kind": "json",
-      "keyPath": "sku1",
-      "sensitive": false,
-      "profiled": true,
-      "role": "data",
-      "alias": "product"
-    },
-    {
       "value": "1",
-      "location": "testim-migrated/tests/webstore/shopping-cart/verify-estimate-shipping-cost-for-guest-user.spec.ts:33",
+      "location": "testim-migrated/tests/webstore/shopping-cart/verify-estimate-shipping-cost-for-guest-user.spec.ts:41",
       "kind": "literal",
       "keyPath": "addProductOfAnyType",
       "sensitive": false,
@@ -92,7 +85,7 @@
     },
     {
       "value": "Estimate Shipping Costs",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:7",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:6",
       "kind": "json",
       "keyPath": "hdgEstimateShippingCost",
       "sensitive": false,
@@ -101,7 +94,7 @@
     },
     {
       "value": "<masked:address>",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:8",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:7",
       "kind": "json",
       "keyPath": "hdgZipCode",
       "sensitive": true,
@@ -110,7 +103,7 @@
     },
     {
       "value": "Estimate",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:9",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:8",
       "kind": "json",
       "keyPath": "btnEstimate",
       "sensitive": false,
@@ -119,7 +112,7 @@
     },
     {
       "value": "<masked:address>",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:4",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:3",
       "kind": "json",
       "keyPath": "emptyZipCodeMsg",
       "sensitive": true,
@@ -128,7 +121,43 @@
     },
     {
       "value": "<masked:address>",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:11",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:13",
+      "kind": "json",
+      "keyPath": "address_US.street",
+      "sensitive": true,
+      "profiled": false,
+      "role": "config"
+    },
+    {
+      "value": "<masked:address>",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:14",
+      "kind": "json",
+      "keyPath": "address_US.country",
+      "sensitive": true,
+      "profiled": false,
+      "role": "config"
+    },
+    {
+      "value": "<masked:address>",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:15",
+      "kind": "json",
+      "keyPath": "address_US.state",
+      "sensitive": true,
+      "profiled": false,
+      "role": "config"
+    },
+    {
+      "value": "<masked:address>",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:16",
+      "kind": "json",
+      "keyPath": "address_US.city",
+      "sensitive": true,
+      "profiled": false,
+      "role": "config"
+    },
+    {
+      "value": "<masked:address>",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:10",
       "kind": "json",
       "keyPath": "invalidZipCode",
       "sensitive": true,
@@ -146,7 +175,7 @@
     },
     {
       "value": "<masked:address>",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:12",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:11",
       "kind": "json",
       "keyPath": "zipCode_US",
       "sensitive": true,
@@ -154,27 +183,44 @@
       "role": "config"
     },
     {
-      "value": "Please Wait",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:3",
+      "value": "<masked:address>",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:20",
       "kind": "json",
-      "keyPath": "shippingLoadingMessage",
-      "sensitive": false,
+      "keyPath": "address_Canada1.street",
+      "sensitive": true,
       "profiled": false,
-      "role": "expected-output"
-    },
-    {
-      "value": "Custom Flat Rate",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:16",
-      "kind": "json",
-      "keyPath": "expectedShippingOptionName",
-      "sensitive": false,
-      "profiled": true,
-      "role": "data",
-      "alias": "shipping"
+      "role": "config"
     },
     {
       "value": "<masked:address>",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:13",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:21",
+      "kind": "json",
+      "keyPath": "address_Canada1.country",
+      "sensitive": true,
+      "profiled": false,
+      "role": "config"
+    },
+    {
+      "value": "<masked:address>",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:22",
+      "kind": "json",
+      "keyPath": "address_Canada1.state",
+      "sensitive": true,
+      "profiled": false,
+      "role": "config"
+    },
+    {
+      "value": "<masked:address>",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:23",
+      "kind": "json",
+      "keyPath": "address_Canada1.city",
+      "sensitive": true,
+      "profiled": false,
+      "role": "config"
+    },
+    {
+      "value": "<masked:address>",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:18",
       "kind": "json",
       "keyPath": "zipCode_Canada1",
       "sensitive": true,
@@ -183,15 +229,33 @@
     },
     {
       "value": "Hi! Your shopping cart is empty.",
-      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:5",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:4",
       "kind": "json",
       "keyPath": "emptyShoppingCartMessage",
       "sensitive": false,
       "profiled": false,
       "role": "expected-output"
+    },
+    {
+      "value": "z-2420004",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:26",
+      "kind": "json",
+      "keyPath": "sku1",
+      "sensitive": false,
+      "profiled": true,
+      "role": "data",
+      "alias": "product"
+    },
+    {
+      "value": "Custom Flat Rate",
+      "location": "testim-migrated/test-data/webstore/shopping-cart/estimate-shipping-cost-guest-user.json:27",
+      "kind": "json",
+      "keyPath": "expectedShippingOptionName",
+      "sensitive": false,
+      "profiled": true,
+      "role": "data",
+      "alias": "shipping"
     }
   ],
-  "status": "approved",
-  "approvedBy":"Akshay Hedaoo",
-  "approvedAt": "2026-10-28T14:30:00Z"
+  "status": "active"
 }

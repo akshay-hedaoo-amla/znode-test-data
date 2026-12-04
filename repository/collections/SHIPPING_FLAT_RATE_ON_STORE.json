@@ -1,0 +1,110 @@
+{
+  "schemaVersion" : 1,
+  "key" : "SHIPPING_FLAT_RATE_ON_STORE",
+  "effect" : "store-wide",
+  "spec" : {
+    "file" : "specs/multifront-v1.json",
+    "operations" : [ "POST /Shipping/Create", "POST /Shipping/AddShippingRule", "POST /Shipping/AssociateShipping", "POST /Shipping/UnAssociateAssociatedShipping", "POST /Shipping/Delete" ]
+  },
+  "create" : {
+    "steps" : [ {
+      "name" : "create",
+      "method" : "POST",
+      "path" : "/Shipping/Create",
+      "payloadTemplate" : "payloads/SHIPPING_FLAT_RATE_ON_STORE.create.json",
+      "captures" : {
+        "shippingId" : "/Shipping/ShippingId"
+      },
+      "undo" : {
+        "method" : "POST",
+        "path" : "/Shipping/Delete",
+        "bodyTemplate" : "payloads/SHIPPING_FLAT_RATE_ON_STORE.undo.json"
+      }
+    }, {
+      "name" : "addRule",
+      "method" : "POST",
+      "path" : "/Shipping/AddShippingRule",
+      "payloadTemplate" : "payloads/SHIPPING_FLAT_RATE_ON_STORE.addRule.json"
+    }, {
+      "name" : "associate",
+      "method" : "POST",
+      "path" : "/Shipping/AssociateShipping",
+      "payloadTemplate" : "payloads/SHIPPING_FLAT_RATE_ON_STORE.associate.json",
+      "undo" : {
+        "method" : "POST",
+        "path" : "/Shipping/UnAssociateAssociatedShipping",
+        "bodyTemplate" : "payloads/SHIPPING_FLAT_RATE_ON_STORE.unassociate.json"
+      }
+    } ],
+    "id" : "{shippingId}",
+    "inputsFromDb" : {
+      "portalId" : {
+        "key" : "STORE_WEBSTORE_ACTIVE",
+        "output" : "portalId",
+        "params" : {
+          "store" : "{store}"
+        }
+      },
+      "usOptionName" : {
+        "key" : "SHIPPING_FLAT_RATE_ON_STORE",
+        "output" : "expectedShippingOptionName",
+        "params" : {
+          "store" : "{store}",
+          "shippingCode" : "{shippingCode}",
+          "countries" : "us"
+        }
+      }
+    },
+    "constants" : {
+      "pluginDetailsId" : 7,
+      "shippingTypeName" : "Custom",
+      "shippingTypeClass" : "ZnodeShippingCustom",
+      "currencyId" : 199,
+      "handlingChargeBasedOn" : "Amount",
+      "ruleTypeCode" : "FlatRatePerItem",
+      "ruleTypeId" : 2,
+      "baseCost" : 1,
+      "perItemCost" : 1,
+      "displayOrder" : 99,
+      "publishState" : "PRODUCTION"
+    },
+    "generated" : {
+      "uniqueSuffix" : {
+        "kind" : "uniqueSuffix"
+      }
+    },
+    "runIdTag" : {
+      "step" : "create",
+      "field" : "/ShippingName",
+      "format" : "TDA-{runId}-",
+      "property" : "name"
+    },
+    "outputs" : {
+      "shippingCode" : {
+        "from" : "payload",
+        "step" : "create",
+        "pointer" : "/ShippingCode"
+      },
+      "shippingName" : {
+        "from" : "payload",
+        "step" : "create",
+        "pointer" : "/ShippingName"
+      },
+      "expectedShippingOptionName" : {
+        "from" : "payload",
+        "step" : "create",
+        "pointer" : "/Description"
+      }
+    }
+  },
+  "teardown" : {
+    "method" : "POST",
+    "path" : "/Shipping/Delete",
+    "bodyTemplate" : "payloads/SHIPPING_FLAT_RATE_ON_STORE.teardown.json"
+  },
+  "specFingerprint" : "sha256:ae5ddb72b3682f478ca1c18102e34075becbb13d9cbdc18cafe261afe4199126",
+  "status" : "active",
+  "createdAt" : "2026-12-03T00:00:00Z",
+  "lastValidated" : "2026-12-03T13:25:35Z",
+  "verifiedHash" : "sha256:ad2a7b2fd3a8b7a4eed8c30045b89075058eadbe3691c84f6a96fba3cabbfe8f"
+}

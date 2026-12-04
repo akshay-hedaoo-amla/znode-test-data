@@ -186,6 +186,38 @@ migrated:
     - src/test/java/testClasses/webstore/shoppingCart/ConfigurableProductShoppingCartPageTest.java
     - src/test/java/testClasses/webstore/shoppingCart/ShippingCostTest.java
     - src/test/java/testClasses/webstore/shoppingCart/SimpleProductShoppingCartPageTest.java
+    # Phase 6 wave 2, webstore/quickOrder
+    - src/test/java/testClasses/webstore/quickOrder/QuickOrderPasteMultipleSKUsForGuestUserTest.java
+    - src/test/java/testClasses/webstore/quickOrder/QuickOrderPasteMultipleSKUsForRetailUserTest.java
+    - src/test/java/testClasses/webstore/quickOrder/QuickOrderWithMultipleSkuTest.java
+    - src/test/java/testClasses/webstore/quickOrder/QuickOrderWithSingleSkuTest.java
+    # Phase 6 wave 2, webstore/productDisplayPage
+    - src/test/java/testClasses/webstore/productDisplayPage/BundleProductDisplayPageTest.java
+    - src/test/java/testClasses/webstore/productDisplayPage/ConfigurableProductDisplayPageTest.java
+    - src/test/java/testClasses/webstore/productDisplayPage/ConfigurableProductWithAddOnTypeCheckboxTest.java
+    - src/test/java/testClasses/webstore/productDisplayPage/ConfigurableProductWithAddOnTypeDropdownTest.java
+    - src/test/java/testClasses/webstore/productDisplayPage/ConfigurableProductWithAddOnTypeRadioTest.java
+    - src/test/java/testClasses/webstore/productDisplayPage/ConfigurableProductWithPersonalizeAttributeTest.java
+    - src/test/java/testClasses/webstore/productDisplayPage/GroupProductDisplayPageTest.java
+    - src/test/java/testClasses/webstore/productDisplayPage/GroupProductShoppingCartPageTest.java
+    - src/test/java/testClasses/webstore/productDisplayPage/SimpleProductDisplayPageTest.java
+    # Phase 6 wave 2, webstore/productListingPage
+    - src/test/java/testClasses/webstore/productListingPage/BlogAndNewsCMSBasedSearchTest.java
+    - src/test/java/testClasses/webstore/productListingPage/ProductComparePageTest.java
+    - src/test/java/testClasses/webstore/productListingPage/ProductListingPageTest.java
+    # Phase 6 wave 2, webstore/home, login, forgotPassword, getAnAccount
+    - src/test/java/testClasses/webstore/home/HomePageTest.java
+    - src/test/java/testClasses/webstore/login/LoginTest.java
+    - src/test/java/testClasses/webstore/forgotPassword/ForgotPasswordTest.java
+    - src/test/java/testClasses/webstore/getAnAccount/RegistrationAndLoginTest.java
+    # Phase 6 wave 2, webstore/myAccount
+    - src/test/java/testClasses/webstore/myAccount/MyAccountTest.java
+    - src/test/java/testClasses/webstore/myAccount/OrderTemplateTest.java
+    - src/test/java/testClasses/webstore/myAccount/ReturnOrderForGuestUserTest.java
+    - src/test/java/testClasses/webstore/myAccount/ReturnOrderForRetailUserTest.java
+    # Phase 6 wave 2, webstore/orderReceipt
+    - src/test/java/testClasses/webstore/orderReceipt/OrderPlaceTests.java
+    - src/test/java/testClasses/webstore/orderReceipt/OrderReceiptTest.java
 
 # Files whose tests keep their JSON test data and get resolved values swapped in at run time (requirement strategy
 # swap; the framework's loadData and tdaSwap fixture are wired once). check-hardcoded covers them too.
@@ -213,3 +245,11 @@ swapped:
     - testim-migrated/tests/webstore/my-account/edit-profile-validate-functionality.spec.ts
     - testim-migrated/tests/webstore/my-account/order-template-validate-functionality.spec.ts
     - testim-migrated/tests/webstore/my-account/review-history-validate-functionality.spec.ts
+
+# New tests from a story are on keys from the start (tda 0.19.0 keysRequired). Pilot: only the new sales rep folder,
+# so no legacy list is needed yet; widen to testim-migrated/tests/** with `tda legacy-list playwright <repo>` later.
+keysRequired:
+  playwright:
+    paths:
+      - testim-migrated/tests/admin/sales-rep/**
+    legacy: []
