@@ -32,10 +32,10 @@
   "identity" : "sku",
   "schemaFingerprint" : "sha256:181eb41baa5491d052e9f4aea0bfdef83eb0399c3545a14f80a8442e0f1486e8",
   "vocabularyFingerprint" : "sha256:1519d820d5407fa7326bf38b391322c6ade635e2ec12d78e4837ca061e2f4803",
-  "status": "approved",
-  "approvedBy": "Akshay Hedaoo",
-  "approvedAt": "2026-11-10T14:30:00Z",
+  "status" : "approved",
+  "approvedBy" : "Akshay Hedaoo",
+  "approvedAt" : "2026-11-10T14:30:00Z",
   "createdAt" : "2026-10-29T00:00:00Z",
-  "lastValidated" : "2026-11-10T13:35:13Z",
+  "lastValidated" : "2026-12-04T07:31:06Z",
   "verifiedHash" : "sha256:918b5fc2cee8de462e21b0a4701307bb3e3885242e0fd47e4291fd049bd35bc2"
 }

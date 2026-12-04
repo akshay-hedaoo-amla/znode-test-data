@@ -144,7 +144,7 @@
     "dbo.ZnodeOrderAdditionalDetail.UserName",
     "dbo.ZnodeOrderAdditionalDetail.CreatedByEmailId"
   ],
-  "schemaFingerprint": "sha256:fd5cf68703832423019cf002e16d0acbca4dcc1dde44e64568118c5111f7f6b6",
+  "schemaFingerprint": "sha256:846d153550b133b5a6bbfaa1525ccf0c7ee241ee7385b32a4693b2d319553f8f",
   "scannedAt": "2026-11-20T00:00:00Z",
   "status": "approved",
   "approvedBy": "akshay-hedaoo-amla",

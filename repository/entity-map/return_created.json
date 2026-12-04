@@ -45,7 +45,7 @@
     "dbo.ZnodeOrderNote.Note",
     "dbo.ZnodeOrderNote.OrderAdditionalDetails"
   ],
-  "schemaFingerprint": "sha256:2e2ed3043a5ea43a580b96d766089aa674de47aac36c08f97661961dfc8f20a6",
+  "schemaFingerprint": "sha256:0bc34ad6a08a70442f9557d3383d9d8ae55f9b289728ad8b91797b6db7fbb1ac",
   "scannedAt": "2026-11-20T00:00:00Z",
   "status": "approved",
   "approvedBy": "akshay-hedaoo-amla",

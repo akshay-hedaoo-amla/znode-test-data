@@ -102,7 +102,7 @@
     "dbo.ZnodeOrderParentProductMapping.Custom4",
     "dbo.ZnodeOrderParentProductMapping.Custom5"
   ],
-  "schemaFingerprint": "sha256:72ae5ec4ba41fa23ac3b4d3de8da5ae4ee9c8ce285b5cfb3ce30124ac0a01fa3",
+  "schemaFingerprint": "sha256:4f28f037880a9315b7aca4ea912dc8e7e4aeabb96ec22918c32be595e228e3a8",
   "scannedAt": "2026-10-29T00:00:00Z",
   "status": "approved",
   "approvedBy":"Akshay Hedaoo",
