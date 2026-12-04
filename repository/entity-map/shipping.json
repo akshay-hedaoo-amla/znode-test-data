@@ -4,6 +4,7 @@
   "tables": [
     "dbo.ZnodeShipping",
     "dbo.ZnodeShippingTypes",
+    "dbo.ZnodePluginDetails",
     "dbo.ZnodeShippingRule",
     "dbo.ZnodePortalShipping",
     "dbo.ZnodePublishState",
@@ -13,7 +14,12 @@
     {
       "from": "dbo.ZnodeShipping.ShippingTypeId",
       "to": "dbo.ZnodeShippingTypes.ShippingTypeId",
-      "kind": "inner"
+      "kind": "left"
+    },
+    {
+      "from": "dbo.ZnodeShipping.PluginDetailsId",
+      "to": "dbo.ZnodePluginDetails.PluginDetailsId",
+      "kind": "left"
     },
     {
       "from": "dbo.ZnodeShipping.ShippingId",
@@ -46,6 +52,8 @@
     "shippingType": "dbo.ZnodeShippingTypes.Name",
     "shippingTypeClass": "dbo.ZnodeShippingTypes.ClassName",
     "shippingTypeIsActive": "dbo.ZnodeShippingTypes.IsActive",
+    "shippingPlugin": "dbo.ZnodePluginDetails.Name",
+    "shippingPluginIsActive": "dbo.ZnodePluginDetails.IsActive",
     "ruleType": "dbo.ZnodeShippingRule.ShippingRuleTypeCode",
     "baseCost": "dbo.ZnodeShippingRule.BaseCost",
     "perItemCost": "dbo.ZnodeShippingRule.PerItemCost",
@@ -59,7 +67,7 @@
     "store": "dbo.ZnodePortal.StoreCode"
   },
   "maskedColumns": [],
-  "schemaFingerprint": "sha256:ad5286f89d4d1d1e2ac2d4ca24a80047d8a53dae0a88423a14673ba5860c574f",
+  "schemaFingerprint": "sha256:68b74db3fd201386685a0c84e6fba6f2cdedfb31706293878970b269335b1613",
   "scannedAt": "2026-10-28T00:00:00Z",
   "status": "approved",
   "approvedBy":"Akshay Hedaoo",
