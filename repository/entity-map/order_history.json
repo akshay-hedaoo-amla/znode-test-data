@@ -179,7 +179,7 @@
     "dbo.ZnodeOrderPaymentDetail.Custom4",
     "dbo.ZnodeOrderPaymentDetail.Custom5"
   ],
-  "schemaFingerprint": "sha256:64ba86b8c86ee0677f9d0cd0ef338655938a53e24ddc0d5d937b8df86897e638",
+  "schemaFingerprint": "sha256:5201cb5772ead75fea7a7fe79b1b10269c811da012ca5ebc64226548c88897e5",
   "scannedAt": "2026-11-01T00:00:00Z",
   "status": "approved",
   "approvedBy":"Akshay Hedaoo",

@@ -135,7 +135,7 @@
     "dbo.ZnodeOrder.Custom4",
     "dbo.ZnodeOrder.Custom5"
   ],
-  "schemaFingerprint": "sha256:1127055af05183f3faa919f78130f154638fbeb0cafa8750cbd3c13381a47720",
+  "schemaFingerprint": "sha256:b51d4a4e7f854c7f2c87ac49d5de1f1db8f64940374533b63ebf9a6329a5f712",
   "scannedAt": "2026-11-01T00:00:00Z",
   "status": "approved",
   "approvedBy":"Akshay Hedaoo",

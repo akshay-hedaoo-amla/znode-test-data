@@ -58,7 +58,7 @@
     "dbo.ZnodeAddress.Custom4",
     "dbo.ZnodeAddress.Custom5"
   ],
-  "schemaFingerprint": "sha256:b553121c7e17a9973d922f09ee1045ef1b0918fd82722647564007ca1dfcf03f",
+  "schemaFingerprint": "sha256:56a22b126d1f667a1a924da1500b6e10ff64276fb72d44183fe2938d0c6c2ecf",
   "scannedAt": "2026-11-20T00:00:00Z",
   "status": "approved",
   "approvedBy": "akshay-hedaoo-amla",
