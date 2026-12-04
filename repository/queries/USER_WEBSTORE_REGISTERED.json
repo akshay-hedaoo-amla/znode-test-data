@@ -10,12 +10,12 @@
   "candidates" : true,
   "preferredOnly" : true,
   "identity" : "userName",
-  "schemaFingerprint" : "sha256:4184a40d5de8a546852a8d2b9cf66efe81763ca63c26b3c9ac48accc8e2378ab",
+  "schemaFingerprint" : "sha256:c16fa211cf2e3c25caa72b016ee559498fd41ac39ff879c9dddd27ff5fbff5a8",
   "vocabularyFingerprint" : "sha256:83191f216f740d1e7ee9e51e469ac97a2fc397a59197867383357ba1e5dcb873",
-  "status": "approved",
-  "approvedBy":"Akshay Hedaoo",
-  "approvedAt": "2026-11-01T14:30:00Z",
+  "status" : "approved",
+  "approvedBy" : "Akshay Hedaoo",
+  "approvedAt" : "2026-11-01T14:30:00Z",
   "createdAt" : "2026-10-23T00:00:00Z",
-  "lastValidated" : "2026-11-01T08:21:48Z",
+  "lastValidated" : "2026-12-04T06:52:08Z",
   "verifiedHash" : "sha256:c5177ec5073671fc0c6264f5d2fd7ce09a97bb685f6ff144d964e46cb10fa933"
 }
