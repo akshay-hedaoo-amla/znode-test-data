@@ -29,6 +29,19 @@ runs:
   fallbackWorktree: "D:/Sample Framework/sel-fallback"
   env:
     PATH: "C:/Program Files/JetBrains/IntelliJ IDEA 2025.2.4/plugins/maven/lib/maven3/bin;${PATH}"
+  # tda run <specs> --framework playwright (0.25.0): the webstore regression config. RUN_ID makes it write
+  # reports/<name>-<mode>/test-results/results.json; node_modules (git-ignored) is linked into the fallback worktree.
+  # ENV is left unset as in the earlier webstore runs (the config's default environment).
+  playwright:
+    workdir: "D:/Sample Framework/znode10-playwright-automation-integration"
+    command: "npx playwright test -c playwright.testim-webstore.config.ts --workers={workers} {suite}"
+    workers: 2
+    testRoot: "."
+    reports: "reports/{run}/test-results/results.json"
+    fallbackWorktree: "D:/Sample Framework/pw-fallback"
+    share: ["node_modules"]
+    env:
+      RUN_ID: "{run}"
 
 # New tests from a story (/new-test, story-analyst + test-author; tda 0.19.0). Pilot: Z10-28590 sales reps (admin).
 newTests:
